@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>APUSH Unit 7 Practice Test (Topics 7.1-7.4)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #fff;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .header {
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(90deg, #0d47a1 0%, #1565c0 100%);
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+        .header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+        .header p {
+            opacity: 0.9;
+            font-size: 1.1rem;
+        }
+        .progress-bar {
+            background: rgba(255,255,255,0.2);
+            border-radius: 10px;
+            height: 20px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+        .progress-fill {
+            background: linear-gradient(90deg, #4caf50, #8bc34a);
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s ease;
+            border-radius: 10px;
+        }
+        .progress-text {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+        .question-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .stimulus-container {
+            margin-bottom: 25px;
+        }
+        .stimulus-label {
+            color: #64b5f6;
+            font-weight: bold;
+            font-size: 1rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+        .stimulus {
+            background: rgba(255, 255, 255, 0.05);
+            border-left: 4px solid #ffc107;
+            padding: 20px 25px;
+            margin-bottom: 20px;
+            line-height: 1.8;
+            font-size: 1.02rem;
+        }
+        .stimulus p {
+            margin-bottom: 12px;
+        }
+        .stimulus p:last-of-type {
+            margin-bottom: 0;
+        }
+        .stimulus-source {
+            text-align: right;
+            font-size: 0.9rem;
+            color: #aaa;
+            margin-top: 15px;
+            font-style: italic;
+        }
+        .dual-stimulus {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+        @media (max-width: 800px) {
+            .dual-stimulus {
+                grid-template-columns: 1fr;
+            }
+        }
+        .dual-stimulus .stimulus {
+            margin-bottom: 0;
+        }
+        .stimulus.source-a {
+            border-left-color: #4caf50;
+        }
+        .stimulus.source-b {
+            border-left-color: #f44336;
+        }
+        .question-text {
+            font-size: 1.15rem;
+            margin-bottom: 20px;
+            line-height: 1.6;
+            padding: 15px;
+            background: rgba(100, 181, 246, 0.1);
+            border-radius: 10px;
+        }
+        .question-number {
+            color: #64b5f6;
+            font-weight: bold;
+        }
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .option {
+            background: rgba(255, 255, 255, 0.08);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            padding: 15px 20px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+        .option:hover:not(.disabled) {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: #64b5f6;
+        }
+        .option.selected {
+            background: rgba(100, 181, 246, 0.2);
+            border-color: #64b5f6;
+        }
+        .option.correct {
+            background: rgba(76, 175, 80, 0.3);
+            border-color: #4caf50;
+        }
+        .option.incorrect {
+            background: rgba(244, 67, 54, 0.3);
+            border-color: #f44336;
+        }
+        .option.disabled {
+            cursor: not-allowed;
+        }
+        .option-letter {
+            background: rgba(255, 255, 255, 0.2);
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+        .option-text {
+            flex: 1;
+            line-height: 1.5;
+        }
+        .explanation {
+            background: rgba(255, 193, 7, 0.15);
+            border-left: 4px solid #ffc107;
+            padding: 15px 20px;
+            margin-top: 20px;
+            border-radius: 0 10px 10px 0;
+            display: none;
+            line-height: 1.7;
+        }
+        .explanation.show {
+            display: block;
+        }
+        .explanation h4 {
+            color: #ffc107;
+            margin-bottom: 10px;
+        }
+        .btn {
+            background: linear-gradient(90deg, #0d47a1, #1565c0);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-top: 20px;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(13, 71, 161, 0.4);
+        }
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .btn-container {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        .results {
+            text-align: center;
+            padding: 40px;
+        }
+        .results h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+        .score {
+            font-size: 4rem;
+            font-weight: bold;
+            color: #4caf50;
+            margin: 20px 0;
+        }
+        .score.low {
+            color: #f44336;
+        }
+        .score.medium {
+            color: #ffc107;
+        }
+        .score-breakdown {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+        .score-item {
+            text-align: center;
+        }
+        .score-item .number {
+            font-size: 2.5rem;
+            font-weight: bold;
+        }
+        .score-item .label {
+            color: #aaa;
+            margin-top: 5px;
+        }
+        .correct-num { color: #4caf50; }
+        .incorrect-num { color: #f44336; }
+        .hidden {
+            display: none;
+        }
+        .start-screen {
+            text-align: center;
+            padding: 40px;
+        }
+        .start-screen h2 {
+            margin-bottom: 20px;
+        }
+        .start-screen ul {
+            text-align: left;
+            max-width: 600px;
+            margin: 20px auto;
+            line-height: 1.8;
+        }
+        .topics {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin: 20px 0;
+        }
+        .topic-tag {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>APUSH Unit 7 Practice Test (7.1-7.4)</h1>
+            <p>Topics 7.1-7.4: 1890-1920s | College Board Style Questions</p>
+        </div>
+
+        <div id="start-screen" class="question-card start-screen">
+            <h2>Welcome to the Unit 7 Practice Test (7.1-7.4)</h2>
+            <p>This quiz covers the following topics:</p>
+            <div class="topics">
+                <span class="topic-tag">Imperialism</span>
+                <span class="topic-tag">Progressive Era</span>
+                <span class="topic-tag">World War I</span>
+                <span class="topic-tag">1920s Culture</span>
+                <span class="topic-tag">Immigration Debates</span>
+                <span class="topic-tag">African American Leadership</span>
+            </div>
+            <ul>
+                <li>34 multiple choice questions in authentic AP Exam format</li>
+                <li>Extended primary source excerpts</li>
+                <li>Dual-source comparison questions</li>
+                <li>Questions analyzing opposing and similar viewpoints</li>
+                <li>Detailed explanations provided after each answer</li>
+            </ul>
+            <button class="btn" onclick="startQuiz()">Start Quiz</button>
+        </div>
+
+        <div id="quiz-section" class="hidden">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+            <div class="progress-text" id="progress-text">Question 1 of 15</div>
+
+            <div class="question-card" id="question-card">
+                <!-- Question content will be inserted here -->
+            </div>
+
+            <div class="btn-container">
+                <button class="btn" id="next-btn" onclick="nextQuestion()" disabled>Next Question</button>
+            </div>
+        </div>
+
+        <div id="results-section" class="question-card results hidden">
+            <!-- Results will be inserted here -->
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                type: "dual",
+                stimulusA: `<p>"The Philippine Islands are ours forever. We will not repudiate our duty in the archipelago. We will not abandon our opportunity in the Orient. We will not renounce our part in the mission of our race, trustee, under God, of the civilization of the world. He has marked the American people as His chosen nation to finally lead in the regeneration of the world. This is the divine mission of America, and it holds for us all the profit, all the glory, all the happiness possible to man."</p>
+                <p>"Mr. President, the times call for candor. The Philippines are ours forever, 'territory belonging to the United States,' as the Constitution calls them. And just beyond the Philippines are China's illimitable markets. We will not retreat from either. We will not repudiate our duty in the archipelago. We will not abandon our opportunity in the Orient. We will not renounce our part in the mission of our race, trustee, under God, of the civilization of the world."</p>`,
+                sourceA: "— Senator Albert J. Beveridge, 'In Support of an American Empire,' speech to the U.S. Senate, January 9, 1900",
+                stimulusB: `<p>"We hold that the policy known as imperialism is hostile to liberty and tends toward militarism, an evil from which it has been our glory to be free. We regret that it has become necessary in the land of Washington and Lincoln to reaffirm that all men, of whatever race or color, are entitled to life, liberty, and the pursuit of happiness."</p>
+                <p>"We earnestly condemn the policy of the present National Administration in the Philippines. It seeks to extinguish the spirit of 1776 in those islands. We deplore the sacrifice of our soldiers and sailors, whose bravery deserves admiration even in an unjust war. We denounce the slaughter of the Filipinos as a needless horror. We protest against the extension of American sovereignty by Spanish methods."</p>
+                <p>"We hold, with Abraham Lincoln, that 'no man is good enough to govern another man without that other's consent. When the white man governs himself, that is self-government, but when he governs himself and also governs another man, that is more than self-government—that is despotism.'"</p>`,
+                sourceB: "— Platform of the American Anti-Imperialist League, adopted at Chicago, October 17, 1899",
+                question: "The debate illustrated in these two excerpts most directly reflects which of the following developments in the late nineteenth and early twentieth centuries?",
+                options: [
+                    "Debates over the proper role of the federal government in regulating the economy",
+                    "Conflicts over whether the United States should expand its influence overseas",
+                    "Disagreements about the extension of voting rights to women and minorities",
+                    "Tensions between organized labor and industrial capitalists"
+                ],
+                correct: 1,
+                explanation: "These excerpts represent the core debate over American imperialism following the Spanish-American War (1898). Beveridge represents the pro-imperialist view, arguing for American expansion based on economic opportunity, racial superiority, and divine mission. The Anti-Imperialist League opposed expansion as contradicting American democratic principles established in the Declaration of Independence and Lincoln's ideals. This debate centered on whether the U.S. should acquire overseas territories like the Philippines."
+            },
+            {
+                type: "dual",
+                stimulusA: `<p>"The President is merely the most important among a large number of public servants. He should be supported or opposed exactly to the degree which is warranted by his good conduct or bad conduct, his efficiency or inefficiency in rendering loyal, able, and disinterested service to the Nation as a whole."</p>
+                <p>"Therefore it is absolutely necessary that there should be full liberty to tell the truth about his acts, and this means that it is exactly necessary to blame him when he does wrong as to praise him when he does right. Any other attitude in an American citizen is both base and servile. To announce that there must be no criticism of the President, or that we are to stand by the President, right or wrong, is not only unpatriotic and servile, but is morally treasonable to the American public."</p>`,
+                sourceA: "— Theodore Roosevelt, editorial in The Kansas City Star, May 7, 1918",
+                stimulusB: `<p>"Whoever, when the United States is at war, shall willfully make or convey false reports or false statements with intent to interfere with the operation or success of the military or naval forces of the United States, or to promote the success of its enemies, or shall willfully make or convey false reports, or false statements, or say or do anything except by way of bona fide and not combative argument to obstruct the recruiting or enlistment service of the United States, to the injury of the service or of the United States, shall be punished by a fine of not more than $10,000 or imprisonment for not more than twenty years, or both."</p>
+                <p>"Whoever, when the United States is at war, shall willfully utter, print, write, or publish any disloyal, profane, scurrilous, or abusive language about the form of government of the United States, or the Constitution of the United States, or the military or naval forces of the United States... shall be punished by a fine of not more than $10,000 or imprisonment for not more than twenty years, or both."</p>`,
+                sourceB: "— Sedition Act of 1918, amendments to the Espionage Act of 1917",
+                question: "The tension between these two sources best illustrates which ongoing debate in American history?",
+                options: [
+                    "The balance between national security concerns and civil liberties during wartime",
+                    "The struggle between executive power and congressional authority",
+                    "The conflict between states' rights and federal power",
+                    "The debate over direct democracy versus representative government"
+                ],
+                correct: 0,
+                explanation: "Roosevelt's editorial defends the right to criticize the president even during wartime, while the Sedition Act criminalized speech deemed disloyal or critical of the government during World War I. This tension between protecting national security and preserving First Amendment freedoms has recurred throughout American history, including during the Civil War, World War I, the Cold War, and after 9/11. The Supreme Court addressed this in cases like Schenck v. United States (1919), which established the 'clear and present danger' test."
+            },
+            {
+                type: "single",
+                stimulus: `<p>"I believe in the United States of America as a Government of the people, by the people, for the people; whose just powers are derived from the consent of the governed; a democracy in a republic; a sovereign Nation of many sovereign States; a perfect Union, one and inseparable; established upon those principles of freedom, equality, justice, and humanity for which American patriots sacrificed their lives and fortunes."</p>
+                <p>"I therefore believe it is my duty to my Country to love it; to support its Constitution; to obey its laws; to respect its flag, and to defend it against all enemies. We must be impartial in thought as well as in action, must put a curb upon our sentiments as well as upon every transaction that might be construed as a preference of one party to the struggle before another."</p>
+                <p>"The United States must be neutral in fact as well as in name during these days that are to try men's souls. We must be impartial in thought as well as in action, must put a curb upon our sentiments as well as upon every transaction that might be construed as a preference of one party to the struggle before another."</p>`,
+                source: "— President Woodrow Wilson, Message to Congress on Neutrality, August 19, 1914",
+                question: "Wilson's policy of neutrality as expressed in this message was most directly challenged by which of the following?",
+                options: [
+                    "The formation of the League of Nations and collective security agreements",
+                    "German submarine warfare and the Zimmermann Telegram",
+                    "The rise of fascism in Italy and Germany",
+                    "Economic depression and the collapse of international trade"
+                ],
+                correct: 1,
+                explanation: "Wilson initially pursued strict neutrality when World War I began in 1914. However, this policy was increasingly challenged by German unrestricted submarine warfare, which killed American civilians (most notably on the Lusitania in 1915), and the Zimmermann Telegram of 1917, which proposed a German-Mexican alliance against the United States. These events shifted American public opinion and led Wilson to ask Congress for a declaration of war in April 1917."
+            },
+            {
+                type: "dual",
+                stimulusA: `<p>"The older American ones—that is, those who date back of the last twenty-five years—were a different breed. In general, but not invariably, they came here on their own initiative, seeking what America had to offer and willing to perform their full share in the development of the country. They did not have to be coddled or nursed along. They fell into step with American traditions and institutions."</p>
+                <p>"But the recent immigrants are of a different type. Granting the same love of America in both, it still remains true that the newcomers arrive with less preparation for American citizenship than came with the older groups. Many of them have little or no education. Many of them belong to races which have had no experience whatever in self-government."</p>
+                <p>"It is against this class of immigration that Congress has legislated by setting up the literacy test and restricting the numbers who may come from certain designated countries. The restrictions have been wise and the country has profited by them."</p>`,
+                sourceA: "— Calvin Coolidge, 'Whose Country Is This?' article in Good Housekeeping magazine, February 1921",
+                stimulusB: `<p>"America is God's Crucible, the great Melting-Pot where all the races of Europe are melting and reforming! Here you stand, good folk, think I, when I see them at Ellis Island, here you stand in your fifty groups, with your fifty languages and histories, and your fifty blood hatreds and rivalries."</p>
+                <p>"But you won't be long like that, brothers, for these are the fires of God you've come to—these are the fires of God. A fig for your feuds and vendettas! Germans and Frenchmen, Irishmen and Englishmen, Jews and Russians—into the Crucible with you all! God is making the American."</p>
+                <p>"The real American has not yet arrived. He is only in the Crucible, I tell you—he will be the fusion of all races, perhaps the coming superman... Ah, what is the glory of Rome and Jerusalem where all nations and races come to worship and look back, compared with the glory of America, where all races and nations come to labour and look forward!"</p>`,
+                sourceB: "— Israel Zangwill, The Melting Pot, 1908 (play performed in Washington D.C. with President Theodore Roosevelt in attendance)",
+                question: "The contrasting views in these excerpts best reflect which broader tension in American society during the early twentieth century?",
+                options: [
+                    "Debates between isolationists and interventionists over foreign policy",
+                    "Conflicts between supporters and opponents of women's suffrage",
+                    "Tensions between nativist sentiment and ideals of America as a nation of immigrants",
+                    "Disagreements between progressives and conservatives over economic regulation"
+                ],
+                correct: 2,
+                explanation: "These excerpts illustrate the tension between nativist views and the 'melting pot' ideal. Coolidge's article reflects the nativist sentiment that led to the Immigration Acts of 1921 and 1924, which established quotas favoring Northern and Western Europeans while severely restricting Southern and Eastern European immigration. Zangwill's play celebrates America as a place where diverse immigrants would blend into a new American identity. This tension between restricting immigration and embracing diversity has persisted throughout American history."
+            },
+            {
+                type: "single",
+                stimulus: `<p>"The older generation had certainly pretty well ruined this world before passing it on to us. They give us this Thing, knocked to pieces, leaky, red-hot, threatening to blow up; and then they are surprised that we don't accept it with the same attitude of pretty, decorous enthusiasm with which they received it, 'way back in the 'eighties."</p>
+                <p>"We have been forced to live in an atmosphere of 'tomorrow we die,' and so, naturally, we drank and were merry. We have seen the rottenness and shams of every institution—political, social, and religious—and we have questioned all things. We have seen the utter futility of the old creeds and standards, and we know that there is nothing stable and worthwhile left."</p>
+                <p>"The things we believe in were knocked down one by one, during those five years: patriotism, religion, democracy, morality, culture. They were shown up for what they were—catch-words to make the mob believe that it had something to die for. It's been a process of complete disillusionment."</p>`,
+                source: "— John F. Carter, Jr., 'These Wild Young People,' The Atlantic Monthly, September 1920",
+                question: "The sentiments expressed in this excerpt most directly reflect which of the following developments in American society during the 1920s?",
+                options: [
+                    "Growing support for progressive reform movements",
+                    "Increased enthusiasm for American intervention in world affairs",
+                    "Disillusionment among younger Americans following World War I",
+                    "Rising optimism about technological progress and economic growth"
+                ],
+                correct: 2,
+                explanation: "This excerpt captures the disillusionment of the 'Lost Generation' following World War I. The unprecedented carnage of the war (over 17 million deaths) shattered faith in progress, traditional values, and the older generation's leadership. This disillusionment influenced 1920s culture, including the writings of authors like Ernest Hemingway, F. Scott Fitzgerald, and Gertrude Stein, and contributed to the era's reputation for hedonism and rejection of Victorian moral standards."
+            },
+            {
+                type: "dual",
+                stimulusA: `<p>"I am asked whether I am in favor of black domination. Far from it. What I want is equal opportunity. All we ask is that the American government guarantee to us what it guaranteed to us in the Constitution of the country—that we may have a chance to develop as men and women and citizens of the country."</p>
+                <p>"We must have economic independence. A race that is solely dependent upon another for its economic existence sooner or later dies. As we have in the past been living upon the mercies shown us by others, and by the chances obtained at their hands, we have learned now the path to economic freedom."</p>
+                <p>"Let Africa be a bright star among the constellation of nations. Let us put the Negro race on a foundation of industry, commerce, science, art and literature—one that the world will accept and respect. The Universal Negro Improvement Association seeks to make the Negro race conscious of itself, to instill race pride and love."</p>`,
+                sourceA: "— Marcus Garvey, compilation from speeches, 1920-1924",
+                stimulusB: `<p>"We believe that the Negro's advantages and opportunities are not identical with those of white people, and that he must make his own way, in conjunction with white people rather than against them. We seek to accomplish our aim through developing the best in ourselves rather than through exploiting the worst in others."</p>
+                <p>"We would not for a moment suggest that the way out of our difficulties is through self-segregation. At the same time we recognize that it is not only impracticable but quite impossible for the races at this time to become socially amalgamated."</p>
+                <p>"We believe in the higher education of a Talented Tenth who through their knowledge of modern culture could guide the American Negro into a higher civilization. We need race ones who shall be prepared to furnish inspiration and guidance for this mighty race of ours as it struggles up from the mire of ignorance."</p>`,
+                sourceB: "— W.E.B. Du Bois, compilation from editorials in The Crisis, 1919-1925",
+                question: "The perspectives expressed in these excerpts illustrate which of the following about African American leadership in the early twentieth century?",
+                options: [
+                    "Universal agreement on strategies for achieving racial equality",
+                    "A shared rejection of all forms of accommodation with white society",
+                    "Differing approaches to achieving progress for African Americans",
+                    "Complete rejection of American citizenship in favor of emigration"
+                ],
+                correct: 2,
+                explanation: "These excerpts show the different approaches of two major African American leaders. Marcus Garvey advocated Black nationalism, economic self-sufficiency, racial pride, and Pan-Africanism through his Universal Negro Improvement Association. W.E.B. Du Bois, while also promoting racial pride, emphasized the 'Talented Tenth' concept—developing educated Black leadership to work within American society for civil rights. This represents the diversity of thought within African American communities about how to address discrimination and achieve progress."
+            },
+            // === NEW QUESTIONS: 7.1 - Imperialism ===
+            {
+                type: "single",
+                stimulus: `<p>"Whether they will or no, Americans must now begin to look outward. The growing production of the country demands it. An increasing volume of public sentiment demands it. The position of the United States, between the two Old Worlds and the two great oceans, makes the same claim."</p>
+                <p>"The interesting and significant feature of this changing attitude is the turning of the eyes outward, instead of inward only, to seek the welfare of the country. To affirm the importance of distant markets, and the relation to them of our own immense powers of production, implies logically the recognition of the link that joins the products and the markets—that is, the carrying trade; the three together constituting that chain of maritime power to which Great Britain owes her wealth and greatness."</p>`,
+                source: "— Captain Alfred Thayer Mahan, The Influence of Sea Power upon History, 1890",
+                question: "Mahan's argument most directly supported which of the following policy developments in the 1890s?",
+                options: [
+                    "The reduction of the United States Navy to save federal spending",
+                    "The construction of a modern navy and acquisition of overseas bases",
+                    "The establishment of strict neutrality in all foreign conflicts",
+                    "The closing of American borders to foreign trade"
+                ],
+                correct: 1,
+                explanation: "Alfred Thayer Mahan's influential book argued that national greatness depended on sea power—a strong navy, overseas bases, and control of maritime trade routes. His ideas directly influenced policymakers like Theodore Roosevelt and Henry Cabot Lodge, leading to the rapid expansion of the U.S. Navy in the 1890s, the annexation of Hawaii (1898), and the acquisition of naval bases in the Caribbean and Pacific following the Spanish-American War."
+            },
+            {
+                type: "single",
+                stimulus: `<p>"It is not true that the United States feels any land hunger or entertains any projects as regards the other nations of the Western Hemisphere save such as are for their welfare. All that this country desires is to see the neighboring countries stable, orderly, and prosperous."</p>
+                <p>"Any country whose people conduct themselves well can count upon our hearty friendship. If a nation shows that it knows how to act with reasonable efficiency and decency in social and political matters, if it keeps order and pays its obligations, it need fear no interference from the United States."</p>
+                <p>"Chronic wrongdoing, or an impotence which results in a general loosening of the ties of civilized society, may in America, as elsewhere, ultimately require intervention by some civilized nation, and in the Western Hemisphere the adherence of the United States to the Monroe Doctrine may force the United States, however reluctantly, in flagrant cases of such wrongdoing or impotence, to the exercise of an international police power."</p>`,
+                source: "— President Theodore Roosevelt, Annual Message to Congress, December 6, 1904",
+                question: "This statement, known as the Roosevelt Corollary, represented which of the following shifts in American foreign policy?",
+                options: [
+                    "An expansion of the Monroe Doctrine to justify U.S. intervention in Latin America",
+                    "A retreat from the Monroe Doctrine and acceptance of European involvement in the Americas",
+                    "A commitment to complete non-intervention in the affairs of other nations",
+                    "An alliance with European powers to jointly police the Western Hemisphere"
+                ],
+                correct: 0,
+                explanation: "The Roosevelt Corollary (1904) expanded the Monroe Doctrine from simply warning European powers to stay out of the Western Hemisphere to asserting the right of the United States to intervene in Latin American nations as an 'international police power.' This justified numerous U.S. interventions in the Caribbean and Central America, including in the Dominican Republic, Cuba, Nicaragua, and Haiti, and established a pattern of U.S. dominance in the region that bred lasting resentment."
+            },
+            {
+                type: "single",
+                stimulus: `<p>"You furnish the pictures and I'll furnish the war."</p>
+                <p>— Attributed to William Randolph Hearst, telegram to artist Frederic Remington in Cuba, 1897</p>
+                <p>"The whole country thrills with war fever... The people want no disgraceful negotiations with Spain. If there can be peace let it be with honor and in the cause of freedom for Cuba. There can be no going back from the position the government has taken. The Maine was sunk by an act of dirty treachery on the part of the Spaniards."</p>
+                <p>"DESTRUCTION OF THE WAR SHIP MAINE WAS THE WORK OF AN ENEMY... Assistant Secretary Roosevelt Convinced the Explosion of the War Ship Was Not an Accident... Naval Officers Think the Maine Was Destroyed by a Spanish Mine."</p>`,
+                source: "— Headlines and editorial content from the New York Journal (Hearst newspaper), February 1898",
+                question: "The newspaper coverage described above best illustrates which of the following developments that contributed to the Spanish-American War?",
+                options: [
+                    "The rise of yellow journalism that sensationalized events to build public support for war",
+                    "Accurate investigative reporting that uncovered Spanish military plans",
+                    "Government censorship of the press to control public opinion",
+                    "The decline of newspapers as a source of public information"
+                ],
+                correct: 0,
+                explanation: "Yellow journalism, practiced by publishers like William Randolph Hearst (New York Journal) and Joseph Pulitzer (New York World), used sensationalized and sometimes fabricated stories to inflame public opinion against Spain. Coverage of the sinking of the USS Maine in Havana Harbor in February 1898 exemplified this approach—blaming Spain without evidence and pushing the nation toward war. The phrase 'Remember the Maine!' became a rallying cry, and the U.S. declared war on Spain in April 1898."
+            },
+            {
+                type: "single",
+                stimulus: `<p>"I have already transmitted to Congress the report of the naval court of inquiry on the destruction of the battleship Maine in the harbor of Havana during the night of the fifteenth of February. The destruction of that noble vessel has filled the national heart with inexpressible horror."</p>
+                <p>"The grounds for such intervention may be briefly summarized as follows: First. In the cause of humanity and to put an end to the barbarities, bloodshed, starvation, and horrible miseries now existing there. Second. We owe it to our citizens in Cuba to afford them that protection and indemnity for life and property. Third. The right to intervene may be justified by the very serious injury to the commerce, trade, and business of our people. Fourth. The present condition of affairs in Cuba is a constant menace to our peace."</p>`,
+                source: "— President William McKinley, War Message to Congress, April 11, 1898",
+                question: "McKinley's justifications for intervention in Cuba most closely parallel which earlier pattern in American history?",
+                options: [
+                    "The use of humanitarian and economic arguments to justify territorial expansion",
+                    "Congressional resistance to presidential war powers",
+                    "Strict adherence to George Washington's advice to avoid foreign entanglements",
+                    "Diplomatic negotiation as the preferred method of resolving international disputes"
+                ],
+                correct: 0,
+                explanation: "McKinley's message combined humanitarian concern, protection of American economic interests, and national security arguments to justify intervention—a pattern seen earlier in Manifest Destiny rhetoric justifying westward expansion and the Mexican-American War. This mixture of idealistic and self-interested motives would recur throughout American foreign policy, including in subsequent interventions in Latin America, World War I, and beyond."
+            },
+            {
+                type: "dual",
+                stimulusA: `<p>"The mission of the United States is one of benevolent assimilation, substituting the mild sway of justice and right for arbitrary rule. In the fulfillment of this high mission, supporting the temperate administration of affairs for the greatest good of the governed, there must be sedulously maintained the strong arm of authority, to repress disturbance and to overcome all obstacles to the bestowal of the blessings of good and stable government upon the people of the Philippine Islands under the free flag of the United States."</p>`,
+                sourceA: "— President William McKinley, Benevolent Assimilation Proclamation, December 21, 1898",
+                stimulusB: `<p>"We have fought in the jungles and mountains of the Philippines. We have lost thousands of American soldiers and hundreds of thousands of Filipino lives. And for what? To impose upon an unwilling people a government they did not choose? The Filipinos asked for our help in gaining their freedom from Spain, and we gave them a new master instead."</p>
+                <p>"The war in the Philippines has been conducted with a barbarity that would shame the most despotic governments of Europe. Villages have been burned, civilians killed, and torture employed to extract information. These are not the methods of a free republic."</p>`,
+                sourceB: "— Moorfield Storey, Address to the Anti-Imperialist League, 1902",
+                question: "The Philippine-American War (1899-1902) most directly demonstrated which of the following tensions in American foreign policy?",
+                options: [
+                    "The conflict between democratic ideals and imperial ambitions",
+                    "The tension between the executive and judicial branches over foreign policy",
+                    "The disagreement between Northern and Southern states over expansion",
+                    "The debate over whether to maintain a standing army"
+                ],
+                correct: 0,
+                explanation: "The Philippine-American War exposed a fundamental contradiction: the United States, founded on principles of self-governance and liberty, was now suppressing another people's independence movement. The brutal three-year conflict killed over 4,000 American soldiers and an estimated 200,000-600,000 Filipinos. Anti-imperialists argued it betrayed American founding principles, while supporters like McKinley framed it as 'benevolent assimilation.' This tension between democratic ideals and imperial power would recur throughout the 20th century."
+            },
+            // === NEW QUESTIONS: 7.2 - Progressive Era ===
+            {
+                type: "single",
+                stimulus: `<p>"The methods by which the Standard Oil Company built up its monopoly included secret agreements with railroads to obtain rebates and preferential rates; the use of unfair competitive practices such as local price cutting to drive out competitors; the acquisition of competing companies by purchase or through the manipulation of the stock market."</p>
+                <p>"The story of its achievement makes one of the most disheartening chapters in the history of the economic development of this country. The people of the United States have had to struggle against the tyranny of industrial combinations before, but never against one so powerful, so perfected, so determined, and so unscrupulous as the Standard Oil Trust."</p>`,
+                source: "— Ida Tarbell, The History of the Standard Oil Company, 1904",
+                question: "Tarbell's work is best understood as an example of which Progressive Era development?",
+                options: [
+                    "Government-sponsored propaganda supporting big business",
+                    "Muckraking journalism that exposed corporate abuses to promote reform",
+                    "Academic economic theory supporting laissez-faire capitalism",
+                    "Advertising campaigns by competing oil companies"
+                ],
+                correct: 1,
+                explanation: "Ida Tarbell was one of the most prominent muckrakers—investigative journalists who exposed corruption and abuses in business and government. Her detailed exposé of Standard Oil's monopolistic practices helped build public support for antitrust action, contributing to the Supreme Court's decision to break up Standard Oil in 1911. Other notable muckrakers included Upton Sinclair (The Jungle, meatpacking), Lincoln Steffens (urban political corruption), and Jacob Riis (urban poverty)."
+            },
+            {
+                type: "single",
+                stimulus: `<p>"I aimed at the public's heart, and by accident I hit it in the stomach."</p>
+                <p>"There would be meat that had tumbled out on the floor, in the dirt and sawdust, where the workers had tramped and spit uncounted billions of consumption germs. There would be meat stored in great piles in rooms; and the water from leaky roofs would drip over it, and thousands of rats would race about on it."</p>
+                <p>"These rats were nuisances, and the packers would put poisoned bread out for them; they would die, and then rats, bread, and meat would go into the hoppers together. This is no fairy story and no joke; the meat would be shovelled into carts, and the man who did the shovelling would not trouble to lift out a rat even when he saw one."</p>`,
+                source: "— Upton Sinclair, The Jungle, 1906",
+                question: "The public reaction to Sinclair's novel most directly led to which of the following?",
+                options: [
+                    "The abolition of child labor in all industries",
+                    "The passage of the Meat Inspection Act and Pure Food and Drug Act of 1906",
+                    "The breakup of the meatpacking industry into smaller companies",
+                    "The formation of labor unions in the meatpacking industry"
+                ],
+                correct: 1,
+                explanation: "Sinclair wrote The Jungle to expose the terrible working conditions of immigrant laborers in Chicago's meatpacking industry, but the public was most horrified by his descriptions of unsanitary food processing. The outcry led directly to the passage of the Meat Inspection Act and the Pure Food and Drug Act in 1906, which established federal food safety regulations. Sinclair's famous quote—'I aimed at the public's heart, and by accident I hit it in the stomach'—reflected his disappointment that food safety rather than workers' rights became the focus."
+            },
+            {
+                type: "dual",
+                stimulusA: `<p>"The great development of industrialism means that there must be an increase in the supervision exercised by the Government over business enterprise. Neither combating this is combating a tendency, no matter how unpleasant it may be, which we are forced to accept as a fact of our time. It is a movement for which we should be prepared, and which we should try to guide so that the result will be wholesome."</p>
+                <p>"We demand that big business give the people a square deal; in return we must insist that when anyone engaged in big business honestly endeavors to do right he shall himself be given a square deal."</p>`,
+                sourceA: "— Theodore Roosevelt, 'The New Nationalism,' speech at Osawatomie, Kansas, August 31, 1910",
+                stimulusB: `<p>"I am for big business, and I am against the trusts. Any man who can survive by his intelligence... ought to be left free to do it. But I am against any arrangement by which a small group of men shall be enabled to control and dominate the industries of the country."</p>
+                <p>"What I fear is a government of experts. God forbid that in a democratic country we should resign the task and give the government over to experts. What are we for if we are to be scientifically taken care of by a small number of gentlemen who are the only ones who understand the job?"</p>`,
+                sourceB: "— Woodrow Wilson, 'The New Freedom,' campaign speeches, 1912",
+                question: "The disagreement between Roosevelt and Wilson in the 1912 election primarily concerned which of the following?",
+                options: [
+                    "Whether the federal government should regulate big business at all",
+                    "How best to address the power of large corporations—through regulation or through restoring competition",
+                    "Whether to maintain or abolish the protective tariff",
+                    "Whether the United States should intervene in foreign affairs"
+                ],
+                correct: 1,
+                explanation: "The 1912 election featured a key Progressive Era debate: Roosevelt's 'New Nationalism' accepted large corporations as inevitable but wanted strong federal regulation to ensure they served the public interest. Wilson's 'New Freedom' sought to break up monopolies and restore fair competition so that small businesses could thrive without heavy government oversight. Both agreed that unchecked corporate power was a problem; they disagreed on the solution. Wilson won the election but eventually adopted some of Roosevelt's regulatory approach."
+            },
+            {
+                type: "single",
+                stimulus: `<p>"The right of citizens of the United States to vote shall not be denied or abridged by the United States or by any State on account of sex."</p>
+                <p>"Congress shall have power to enforce this article by appropriate legislation."</p>`,
+                source: "— Nineteenth Amendment to the United States Constitution, ratified August 18, 1920",
+                question: "The ratification of the Nineteenth Amendment was most directly the result of which of the following?",
+                options: [
+                    "A sudden shift in public opinion without any prior organized advocacy",
+                    "Decades of activism by the women's suffrage movement, accelerated by women's contributions during World War I",
+                    "A Supreme Court ruling that gender-based voting restrictions were unconstitutional",
+                    "Pressure from European governments that had already granted women the vote"
+                ],
+                correct: 1,
+                explanation: "The Nineteenth Amendment was the culmination of over 70 years of activism, from the Seneca Falls Convention (1848) through decades of organizing by leaders like Susan B. Anthony, Elizabeth Cady Stanton, Alice Paul, and Carrie Chapman Catt. The movement used multiple strategies including state-by-state campaigns, protests, hunger strikes, and lobbying. Women's significant contributions to the war effort during WWI—working in factories, serving as nurses, and supporting the home front—strengthened their case and helped overcome remaining opposition."
+            },
+            {
+                type: "single",
+                stimulus: `<p>"Hull-House was soberly opened on the theory that the dependence of classes on each other is reciprocal; and that as the social relation is essentially a reciprocal relation, it gives a form of expression that has peculiar value."</p>
+                <p>"The Settlement then, is an experimental effort to aid in the solution of the social and industrial problems which are engendered by the modern conditions of life in a great city... It is an attempt to relieve, at the same time, the overaccumulation at one end of society and the destitution at the other."</p>
+                <p>"We have in America a fast-growing number of cultivated young people who have no recognized outlet for their active faculties. They hear constantly of the great social maladjustment, but no way is provided for them to change it, and their uselessness hangs about them heavily."</p>`,
+                source: "— Jane Addams, Twenty Years at Hull-House, 1910",
+                question: "The settlement house movement described by Addams most directly reflected which Progressive Era conviction?",
+                options: [
+                    "That poverty was solely the result of individual moral failure",
+                    "That educated citizens had a responsibility to address social problems through direct community engagement",
+                    "That government should provide all social services without private involvement",
+                    "That immigrant communities should assimilate without outside assistance"
+                ],
+                correct: 1,
+                explanation: "Jane Addams and the settlement house movement embodied the Progressive belief that educated, middle-class Americans had a duty to work directly with immigrant and working-class communities to address social problems. Hull-House in Chicago (founded 1889) offered educational programs, childcare, health services, and cultural activities. The movement reflected a shift from viewing poverty as purely an individual failing to understanding it as partly a product of social and industrial conditions that could be addressed through collective action."
+            },
+            {
+                type: "single",
+                stimulus: `<p>"The conservation of natural resources is the fundamental problem. Unless we solve that problem it will avail us little to solve all others."</p>
+                <p>"We have become great because of the lavish use of our resources. But the time has come to inquire seriously what will happen when our forests are gone, when the coal, the iron, the oil, and the gas are exhausted, when the soils have still further impoverished and washed into the streams, polluting the rivers, denuding the fields and obstructing navigation."</p>
+                <p>"The natural resources of our country are in danger of exhaustion if we permit the old wasteful methods of exploiting them longer to continue."</p>`,
+                source: "— Theodore Roosevelt, Address to the Conference of Governors, May 13, 1908",
+                question: "Roosevelt's conservation efforts represented which broader Progressive Era theme?",
+                options: [
+                    "The belief that government should actively manage resources for the long-term public good",
+                    "A desire to return public lands to private ownership",
+                    "Opposition to all industrial development in the United States",
+                    "The view that natural resources were unlimited and self-renewing"
+                ],
+                correct: 0,
+                explanation: "Roosevelt's conservation agenda reflected the Progressive Era conviction that the federal government should actively manage natural resources rather than allowing unrestricted private exploitation. He set aside approximately 230 million acres of public land, created the U.S. Forest Service, and established numerous national parks and monuments. This represented a broader Progressive theme: that expert government management could serve the public interest better than unregulated private action."
+            },
+            {
+                type: "single",
+                stimulus: `<p>"The commission finds that the working children in these great mills and factories are exploited far beyond the strength of childhood. They are worked twelve, thirteen, and fourteen hours a day. They are found in the most dangerous occupations. In the glass factories they work before red-hot furnaces. In the textile mills they are employed as spinners at machines that move at a speed of thousands of revolutions per minute."</p>
+                <p>"The census of 1900 showed nearly two million children under 16 years of age at work earning their own living. It is probable that the true number was much larger. This was a great and growing evil which threatened the welfare and happiness of the nation."</p>`,
+                source: "— National Child Labor Committee, Report on Child Labor in the United States, 1906",
+                question: "Progressive Era efforts to address child labor were most significantly limited by which of the following?",
+                options: [
+                    "A lack of public awareness about child labor conditions",
+                    "Supreme Court rulings that struck down federal child labor laws as exceeding congressional power",
+                    "Active opposition from children who wanted to continue working",
+                    "The absence of any state-level child labor regulations"
+                ],
+                correct: 1,
+                explanation: "While Progressives successfully raised awareness and passed some legislation, the Supreme Court struck down federal child labor laws in Hammer v. Dagenhart (1918), ruling that regulating child labor exceeded Congress's commerce power. A proposed constitutional amendment passed Congress in 1924 but was never ratified by enough states. Federal child labor restrictions were not effectively established until the Fair Labor Standards Act of 1938. This illustrates how the Supreme Court often limited Progressive reform efforts."
+            },
+            // === NEW QUESTIONS: 7.3 - World War I ===
+            {
+                type: "single",
+                stimulus: `<p>"The world must be made safe for democracy. Its peace must be planted upon the tested foundations of political liberty. We have no selfish ends to serve. We desire no conquest, no dominion. We seek no indemnities for ourselves, no material compensation for the sacrifices we shall freely make."</p>
+                <p>"It is a fearful thing to lead this great peaceful people into war, into the most terrible and disastrous of all wars, civilization itself seeming to be in the balance. But the right is more precious than peace, and we shall fight for the things which we have always carried nearest our hearts—for democracy, for the right of those who submit to authority to have a voice in their own Governments, for the rights and liberties of small nations."</p>`,
+                source: "— President Woodrow Wilson, Address to Congress Requesting a Declaration of War, April 2, 1917",
+                question: "Wilson's stated war aims most directly reflected which of the following traditions in American foreign policy?",
+                options: [
+                    "The pursuit of territorial expansion through military conquest",
+                    "The framing of American military action in terms of idealistic and democratic principles",
+                    "A policy of strict non-involvement in European affairs",
+                    "The desire to establish American economic dominance over Europe"
+                ],
+                correct: 1,
+                explanation: "Wilson framed American entry into WWI in idealistic terms—making the world 'safe for democracy'—rather than citing territorial or economic goals. This reflected a long American tradition of justifying foreign policy actions through appeals to democratic principles and moral purpose, dating back to the Revolution itself. Wilson's idealism would culminate in his Fourteen Points and his push for the League of Nations, though the Senate would ultimately reject U.S. membership."
+            },
+            {
+                type: "single",
+                stimulus: `<p>"Open covenants of peace, openly arrived at, after which there shall be no private international understandings of any kind but diplomacy shall proceed always frankly and in the public view."</p>
+                <p>"Absolute freedom of navigation upon the seas, outside territorial waters, alike in peace and in war."</p>
+                <p>"The removal, so far as possible, of all economic barriers and the establishment of an equality of trade conditions among all the nations."</p>
+                <p>"Adequate guarantees given and taken that national armaments will be reduced to the lowest point consistent with domestic safety."</p>
+                <p>"XIV. A general association of nations must be formed under specific covenants for the purpose of affording mutual guarantees of political independence and territorial integrity to great and small states alike."</p>`,
+                source: "— President Woodrow Wilson, The Fourteen Points, Address to Congress, January 8, 1918",
+                question: "Wilson's Fourteen Points most directly challenged which of the following aspects of traditional European diplomacy?",
+                options: [
+                    "The concept of national sovereignty",
+                    "The system of secret alliances, imperial competition, and balance-of-power politics",
+                    "The practice of democratic self-governance",
+                    "The principle of freedom of the seas"
+                ],
+                correct: 1,
+                explanation: "Wilson's Fourteen Points were a direct response to the factors he believed had caused WWI: secret alliances, imperial rivalries, trade barriers, arms races, and the denial of national self-determination. His vision of open diplomacy, free trade, disarmament, and a League of Nations represented a fundamental challenge to the European balance-of-power system. While European leaders at Versailles largely rejected his idealism in favor of punishing Germany, Wilson's ideas influenced international relations for decades."
+            },
+            {
+                type: "dual",
+                stimulusA: `<p>"I am proposing, as it were, that the nations should with one accord adopt the doctrine of President Monroe as the doctrine of the world: that no nation should seek to extend its polity over any other nation or people, but that every people should be left free to determine its own polity, its own way of development—unhindered, unthreatened, unafraid, the little along with the great and powerful."</p>
+                <p>"I am proposing that all nations henceforth avoid entangling alliances which would draw them into competitions of power... There is no entangling alliance in a concert of power."</p>`,
+                sourceA: "— President Woodrow Wilson, 'Peace Without Victory' speech to the U.S. Senate, January 22, 1917",
+                stimulusB: `<p>"I can never be anything else but an American, and I must think of the United States first... National I must remain, and in every possible way I must do what is best for my country."</p>
+                <p>"The United States is the world's best hope, but if you fetter her in the interests and quarrels of other nations, if you tangle her in the intrigues of Europe, you will destroy her power for good and endanger her very existence."</p>
+                <p>"The independence of the United States is not only more precious to ourselves but to the world than any single possession."</p>`,
+                sourceB: "— Senator Henry Cabot Lodge, Speech to the U.S. Senate opposing the League of Nations, August 12, 1919",
+                question: "The debate between Wilson and Lodge over the League of Nations most directly resulted in which of the following?",
+                options: [
+                    "The United States joining the League with minor modifications",
+                    "The Senate's rejection of the Treaty of Versailles and U.S. refusal to join the League of Nations",
+                    "A national referendum on League membership",
+                    "The dissolution of the League of Nations entirely"
+                ],
+                correct: 1,
+                explanation: "The Senate rejected the Treaty of Versailles (which included the League of Nations covenant) twice—in November 1919 and March 1920. Lodge led the 'reservationists' who objected primarily to Article X, which they feared would commit the U.S. to defend other nations' territory without congressional approval. Wilson refused to accept any reservations, and his refusal to compromise—combined with a debilitating stroke—doomed the treaty. The U.S. never joined the League, which many historians argue weakened the institution's ability to prevent future conflicts."
+            },
+            {
+                type: "single",
+                stimulus: `<p>"I pledge allegiance to my Flag and the Republic for which it stands, one nation, indivisible, with liberty and justice for all."</p>
+                <p>"Thousands of schools flew the American flag for the first time. Loyalty oaths were imposed on teachers. German-language instruction was banned in many states. German-Americans changed their names, and sauerkraut was renamed 'liberty cabbage.' Symphony orchestras refused to play Beethoven. Mobs attacked German-American businesses."</p>
+                <p>"The Committee on Public Information, directed by George Creel, flooded the country with propaganda portraying Germans as barbarous 'Huns.' Seventy-five thousand 'Four Minute Men' gave patriotic speeches in movie theaters and public gatherings across the nation, reaching an estimated 314 million listeners."</p>`,
+                source: "— Historical description of the home front during World War I, 1917-1918",
+                question: "The wartime atmosphere described above most directly illustrates which of the following?",
+                options: [
+                    "The successful integration of immigrant communities into American society",
+                    "The rise of intense nationalism and suppression of dissent during wartime",
+                    "Growing public opposition to American involvement in the war",
+                    "The expansion of civil liberties protections during wartime"
+                ],
+                correct: 1,
+                explanation: "WWI produced an intense wave of nationalism and conformity on the American home front. The Committee on Public Information (Creel Committee) was the first large-scale government propaganda agency. Anti-German hysteria led to discrimination against German-Americans, suppression of the German language, and violence. Combined with the Espionage Act (1917) and Sedition Act (1918), this created an atmosphere of enforced patriotism where dissent was dangerous—a pattern that would recur during the Red Scare that immediately followed the war."
+            },
+            {
+                type: "single",
+                stimulus: `<p>"The case involves the constitutionality of the Espionage Act of June 15, 1917. The defendants were found guilty of conspiracy to violate the Espionage Act by attempting to cause insubordination in the military and naval forces and to obstruct the recruiting and enlistment service of the United States, when the United States was at war with the German Empire."</p>
+                <p>"The most stringent protection of free speech would not protect a man in falsely shouting fire in a theatre and causing a panic... The question in every case is whether the words used are used in such circumstances and are of such a nature as to create a clear and present danger that they will bring about the substantive evils that Congress has a right to prevent."</p>`,
+                source: "— Justice Oliver Wendell Holmes Jr., Schenck v. United States, Supreme Court opinion, 1919",
+                question: "The 'clear and present danger' test established in this case had which of the following effects on American civil liberties?",
+                options: [
+                    "It provided absolute protection for all forms of political speech",
+                    "It established a legal standard that allowed the government to restrict speech deemed threatening to national security",
+                    "It struck down the Espionage Act as unconstitutional",
+                    "It prohibited the government from ever restricting freedom of speech"
+                ],
+                correct: 1,
+                explanation: "In Schenck v. United States (1919), the Supreme Court unanimously upheld the Espionage Act convictions and established the 'clear and present danger' test—speech could be restricted if it posed a direct threat to national security. This provided a legal framework for limiting First Amendment protections during wartime. Charles Schenck had distributed leaflets urging men to resist the draft. The decision reflected the wartime tension between security and liberty, and the 'clear and present danger' standard would be refined in later cases."
+            },
+            {
+                type: "single",
+                stimulus: `<p>"Approximately 380,000 African Americans served in the U.S. Army during World War I, with about 200,000 sent to France. They served in segregated units, most assigned to labor battalions rather than combat roles. The 369th Infantry Regiment, known as the 'Harlem Hellfighters,' served on the front lines for 191 days—longer than any other American unit—and the entire regiment was awarded the French Croix de Guerre for bravery."</p>
+                <p>"Despite their service, Black soldiers returning home faced racial violence. The summer of 1919 saw over 25 race riots across the country, known as 'Red Summer.' In many cases, returning Black veterans who had fought for democracy abroad were specifically targeted. White mobs attacked Black communities in cities including Chicago, Washington D.C., and Elaine, Arkansas."</p>`,
+                source: "— Historical summary of African American experiences during and after World War I",
+                question: "The experiences described above most directly contributed to which of the following developments?",
+                options: [
+                    "The immediate desegregation of the U.S. military",
+                    "A renewed determination among African Americans to fight for civil rights and racial equality at home",
+                    "The widespread acceptance of racial integration in American society",
+                    "The decline of African American military service in subsequent wars"
+                ],
+                correct: 1,
+                explanation: "The contradiction of fighting for democracy abroad while facing racism at home radicalized many African American veterans and communities. The violence of Red Summer (1919) further demonstrated that military service had not earned equal treatment. These experiences fueled the New Negro movement of the 1920s, increased support for organizations like the NAACP, and inspired leaders like W.E.B. Du Bois to intensify calls for civil rights. The pattern of wartime service raising expectations for equality would repeat during WWII."
+            },
+            {
+                type: "single",
+                stimulus: `<p>"The great war in Europe, with its insatiable demand for supplies and munitions, has resulted in an industrial transformation of the United States. The nation's factories have been running at full capacity, producing arms, ammunition, food, and raw materials for the Allied powers."</p>
+                <p>"The mobilization of the economy for war brought about profound changes. The War Industries Board, headed by Bernard Baruch, coordinated industrial production. The Food Administration under Herbert Hoover promoted conservation with slogans like 'Food Will Win the War.' The Railroad Administration took over the nation's rail system. The National War Labor Board mediated disputes between management and workers, often supporting workers' right to organize."</p>`,
+                source: "— Historical summary of American economic mobilization during World War I",
+                question: "The wartime economic mobilization described above established an important precedent by demonstrating that:",
+                options: [
+                    "The federal government could effectively coordinate and manage large sectors of the economy",
+                    "A free market economy could function without any government involvement",
+                    "Private industry was incapable of meeting wartime production demands",
+                    "Labor unions should be permanently abolished in the interest of national security"
+                ],
+                correct: 0,
+                explanation: "WWI economic mobilization demonstrated that the federal government could effectively coordinate industrial production, manage resources, and mediate labor disputes on a massive scale. Agencies like the War Industries Board and Food Administration showed that government planning could work. This precedent was significant: when the Great Depression hit in the 1930s, FDR drew on the WWI mobilization model for New Deal agencies. Many New Deal administrators, including Bernard Baruch and Herbert Hoover, had gained their experience during WWI."
+            },
+            // === NEW QUESTIONS: 7.4 - 1920s ===
+            {
+                type: "single",
+                stimulus: `<p>"The evidence was clear that the defendants, Nicola Sacco and Bartolomeo Vanzetti, were convicted not because of the evidence against them, but because they were Italian immigrants and anarchists. The trial was conducted in an atmosphere of intense hostility toward foreigners and radicals."</p>
+                <p>"Attorney General A. Mitchell Palmer has announced the arrest of over 4,000 suspected radicals in simultaneous raids across 33 cities. The raids targeted members of Communist and anarchist organizations, many of whom were immigrants from Southern and Eastern Europe. Those arrested were held without access to lawyers, and many were deported without formal hearings."</p>`,
+                source: "— Historical descriptions of the Palmer Raids (1919-1920) and the Sacco and Vanzetti case (1920-1927)",
+                question: "The events described above were most directly caused by which of the following?",
+                options: [
+                    "The success of progressive reform movements in the previous decade",
+                    "Fear of communist revolution and radical ideologies following the Russian Revolution and postwar labor unrest",
+                    "A general increase in tolerance toward immigrants during the 1920s",
+                    "The expansion of civil liberties protections by the Supreme Court"
+                ],
+                correct: 1,
+                explanation: "The First Red Scare (1919-1920) was driven by fear of communist revolution following the Bolshevik Revolution in Russia (1917), combined with a wave of labor strikes, anarchist bombings, and postwar social anxieties. Attorney General Palmer used these fears to justify mass raids and deportations targeting immigrants and radicals. The Sacco and Vanzetti case became a symbol of how anti-immigrant and anti-radical prejudice could corrupt the justice system. These events reflected broader nativist anxieties that also fueled immigration restriction."
+            },
+            {
+                type: "single",
+                stimulus: `<p>"Be it enacted by the Senate and House of Representatives of the United States of America in Congress assembled, that the number of aliens of any nationality who may be admitted under the immigration laws to the United States in any fiscal year shall be limited to 2 per centum of the number of foreign-born individuals of such nationality resident in the United States as determined by the United States census of 1890."</p>
+                <p>"The use of the 1890 census is significant because it predates the period of greatest immigration from Southern and Eastern Europe. By using this earlier census as a baseline, the quotas heavily favor immigrants from Northern and Western European countries such as Great Britain, Ireland, Germany, and Scandinavia, while severely restricting immigration from Italy, Poland, Russia, and other Southern and Eastern European nations."</p>`,
+                source: "— Immigration Act of 1924 (Johnson-Reed Act), with historical analysis",
+                question: "The Immigration Act of 1924 most directly reflected which of the following attitudes in American society?",
+                options: [
+                    "A commitment to welcoming all immigrants regardless of national origin",
+                    "Nativist beliefs that Southern and Eastern European immigrants were less desirable than Northern and Western Europeans",
+                    "A desire to increase immigration to fill labor shortages",
+                    "Support for open borders as an expression of American democratic ideals"
+                ],
+                correct: 1,
+                explanation: "The 1924 Immigration Act deliberately used the 1890 census (before the peak of Southern and Eastern European immigration) to create quotas that drastically reduced immigration from countries like Italy, Poland, and Russia while favoring Northern and Western Europeans. It also completely excluded Asian immigrants. The law reflected widespread nativist sentiment fueled by racial pseudoscience, the Red Scare, and cultural anxieties about changing demographics. It remained the basis of U.S. immigration policy until 1965."
+            },
+            {
+                type: "single",
+                stimulus: `<p>"The Ku Klux Klan of the 1920s was not the same organization as the Reconstruction-era Klan. This second Klan, founded in 1915 and reaching its peak membership of approximately 4 to 5 million members by 1924, was a nationwide movement that targeted not only African Americans but also Catholics, Jews, immigrants, and anyone deemed un-American."</p>
+                <p>"The Klan's appeal was strongest in small towns and cities of the Midwest, Southwest, and West, not just the South. Klan members included mayors, governors, and members of Congress. In Indiana, the Klan essentially controlled state government. The organization presented itself as defending traditional Protestant American values against the perceived threats of modernism, immigration, and moral decline."</p>`,
+                source: "— Historical analysis of the Second Ku Klux Klan, 1920s",
+                question: "The resurgence of the Ku Klux Klan in the 1920s is best understood as a response to which of the following broader developments?",
+                options: [
+                    "The rapid social changes of the era, including urbanization, immigration, and challenges to traditional values",
+                    "The failure of Prohibition to reduce alcohol consumption",
+                    "The expansion of voting rights to African Americans in the South",
+                    "The growth of the American labor movement"
+                ],
+                correct: 0,
+                explanation: "The 1920s Klan was a reaction to the rapid cultural changes transforming America: mass immigration, urbanization, the growth of Catholic and Jewish populations, the Harlem Renaissance, changing gender roles, and the perceived moral looseness of the Jazz Age. Unlike the first Klan, it was a nationwide phenomenon appealing to Americans anxious about losing their cultural dominance. Its decline after 1925 was largely due to internal scandals rather than a reduction in the prejudices it represented."
+            },
+            {
+                type: "single",
+                stimulus: `<p>"After one year from the ratification of this article the manufacture, sale, or transportation of intoxicating liquors within, the importation thereof into, or the exportation thereof from the United States and all territory subject to the jurisdiction thereof for beverage purposes is hereby prohibited."</p>
+                <p>"Prohibition, which had been championed by progressives, rural Americans, and evangelical Protestants, took effect in January 1920. Within months, however, the limitations of enforcement became apparent. Bootlegging—the illegal production and distribution of alcohol—became a massive industry. Organized crime figures like Al Capone built empires on the illegal liquor trade. Speakeasies replaced saloons in cities across America."</p>`,
+                source: "— Eighteenth Amendment (1919) with historical analysis of its effects",
+                question: "The experience of Prohibition best illustrates which of the following themes in American history?",
+                options: [
+                    "The ease with which the federal government can change social behavior through legislation",
+                    "The tension between attempts to legislate morality and the difficulty of enforcement, often producing unintended consequences",
+                    "The universal support of all Americans for temperance and moral reform",
+                    "The success of constitutional amendments in permanently resolving social issues"
+                ],
+                correct: 1,
+                explanation: "Prohibition demonstrated the limits of using law to change deeply ingrained social behavior. While it did reduce overall alcohol consumption, it also created a massive black market, empowered organized crime, corrupted law enforcement, and was widely flouted—especially in cities. The cultural divide between 'wet' urban Americans and 'dry' rural/evangelical Americans reflected broader tensions of the 1920s. Prohibition was repealed by the Twenty-First Amendment in 1933, the only constitutional amendment to be repealed."
+            },
+            {
+                type: "dual",
+                stimulusA: `<p>"The trial of John T. Scopes for teaching evolution in a Tennessee public school has become a contest between science and religion, between the modern and the traditional, between the city and the country. Clarence Darrow, the famous defense attorney, has come from Chicago to defend Scopes. William Jennings Bryan, three-time presidential candidate and champion of rural America, leads the prosecution."</p>
+                <p>"Bryan declared: 'If evolution wins, Christianity goes.' Darrow responded by putting Bryan himself on the stand as an expert on the Bible, exposing contradictions in a literal interpretation of Scripture."</p>`,
+                sourceA: "— Press coverage of the Scopes Trial, Dayton, Tennessee, July 1925",
+                stimulusB: `<p>"The real significance of the Scopes trial was not the legal verdict—Scopes was convicted and fined $100—but what it revealed about the deep cultural divisions in 1920s America. It was a battle between fundamentalism and modernism, between rural and urban America, between tradition and change."</p>
+                <p>"To urban, educated Americans, the trial made fundamentalism look foolish. To rural, religious Americans, it confirmed that modern culture was hostile to their deepest beliefs. Neither side understood the other, and neither was entirely wrong."</p>`,
+                sourceB: "— Historical analysis of the Scopes Trial's cultural significance",
+                question: "The Scopes Trial most directly reflected which of the following cultural tensions of the 1920s?",
+                options: [
+                    "Debates over immigration restriction and national origins quotas",
+                    "The conflict between traditional religious values and modern scientific thought in an increasingly urban society",
+                    "Disagreements over the role of women in public life",
+                    "Tensions between isolationists and internationalists over foreign policy"
+                ],
+                correct: 1,
+                explanation: "The Scopes 'Monkey Trial' (1925) became a national symbol of the cultural war between modernism and traditionalism. Fundamentalist Christians, particularly in rural areas, saw evolution as a threat to biblical authority and traditional values. Urban, educated Americans viewed opposition to evolution as backward. The trial epitomized the broader 1920s conflict between a rapidly modernizing, urbanizing America and communities that felt their traditional way of life was under assault."
+            },
+            {
+                type: "single",
+                stimulus: `<p>"Negro life is seizing upon its first chances for group expression and self-determination. It is radical in tone, but not in purpose, and only the most stupid forms of opposition, misunderstanding or persecution could make it otherwise. It presents a new figure on the national canvas and a new force in the foreground of affairs."</p>
+                <p>"The pulse of the Negro world has begun to beat in Harlem. Harlem has the same role to play for the New Negro as Dublin has had for the New Ireland or Prague for the New Czechoslovakia. It is the home of the Negro's 'Zionism.' The Negro mind reaches out as yet to nothing but American wants, American ideas."</p>`,
+                source: "— Alain Locke, The New Negro, 1925",
+                question: "The cultural movement described by Locke, known as the Harlem Renaissance, was most significant because it:",
+                options: [
+                    "Achieved full legal equality for African Americans in the 1920s",
+                    "Fostered a flourishing of African American art, literature, and music that asserted Black cultural identity and challenged racial stereotypes",
+                    "Was primarily a political movement focused on passing civil rights legislation",
+                    "Was limited to a small group of intellectuals with no broader cultural impact"
+                ],
+                correct: 1,
+                explanation: "The Harlem Renaissance (1920s-1930s) was a cultural explosion centered in Harlem, New York, that produced landmark achievements in literature (Langston Hughes, Zora Neale Hurston, Claude McKay), music (Duke Ellington, Louis Armstrong, Bessie Smith), and visual arts. It asserted a proud Black cultural identity, challenged racist stereotypes, and influenced American culture broadly. Alain Locke's anthology 'The New Negro' served as a manifesto for the movement, declaring a new era of African American self-expression and self-determination."
+            },
+            {
+                type: "single",
+                stimulus: `<p>"The business of America is business."</p>
+                <p>"The chief ideal of the American people is idealism. I cannot repeat too often that America is a nation of idealists. That is the only motive to which they ever give any strong and lasting reaction."</p>
+                <p>"After all, the chief business of the American people is business. They are profoundly concerned with producing, buying, selling, investing and prospering in the world."</p>`,
+                source: "— President Calvin Coolidge, Address to the American Society of Newspaper Editors, January 17, 1925",
+                question: "Coolidge's philosophy of governance most directly reflected which of the following trends of the 1920s?",
+                options: [
+                    "An expansion of Progressive Era government regulation of business",
+                    "A pro-business political environment that favored limited government regulation and lower taxes",
+                    "Growing support for socialist economic policies",
+                    "Increased government spending on social welfare programs"
+                ],
+                correct: 1,
+                explanation: "The Republican administrations of the 1920s (Harding, Coolidge, Hoover) reversed many Progressive Era regulatory trends, embracing pro-business policies including tax cuts for the wealthy (Andrew Mellon's tax plans), high protective tariffs, and reduced government regulation. Coolidge embodied this philosophy with his belief that government should largely stay out of the way of business. This approach contributed to the economic boom of the 1920s but also to the speculative excesses and lack of oversight that helped cause the Great Depression."
+            },
+            {
+                type: "single",
+                stimulus: `<p>"The 1920s saw a revolution in American daily life driven by new technologies and consumer goods. The automobile, the radio, and motion pictures transformed how Americans lived, worked, and spent their leisure time."</p>
+                <p>"By 1929, there were over 23 million automobiles registered in the United States—roughly one for every five Americans. The automobile created new industries (oil, rubber, steel, road construction), new forms of leisure (road trips, drive-in restaurants), and new patterns of living (suburbs, commuting). It gave young people unprecedented independence and mobility."</p>
+                <p>"Radio ownership grew from virtually zero in 1920 to over 12 million households by 1930. For the first time, Americans across the country could listen to the same programs simultaneously, creating a shared national culture. Advertising on radio helped fuel the consumer economy."</p>`,
+                source: "— Historical analysis of technological change in the 1920s",
+                question: "The technological developments described above most significantly contributed to which of the following?",
+                options: [
+                    "The decline of American industrial production",
+                    "The emergence of a mass consumer culture and a more homogeneous national identity",
+                    "A return to agricultural life and rural values",
+                    "The rejection of materialism by most Americans"
+                ],
+                correct: 1,
+                explanation: "The automobile, radio, and motion pictures were central to the creation of a mass consumer culture in the 1920s. The auto transformed geography and social life; radio created shared national experiences; movies spread common cultural references. Combined with new advertising techniques, installment buying (credit), and mass production, these technologies fostered a consumer-oriented society where purchasing goods became central to American identity. This also intensified the urban-rural divide, as rural Americans often viewed consumer culture with suspicion."
+            },
+            {
+                type: "single",
+                stimulus: `<p>"And then we danced, and I drank some more hooch. And then we went for a ride in Jimmy's car—he has a new Stutz Bearcat, daddy bought it for him—and we parked somewhere in the country. Mother would simply die if she knew."</p>
+                <p>"The younger generation is dancing itself into a state of moral looseness that cannot but bring disaster," declared a prominent Baptist minister. "The jazz music, the short skirts, the cigarette smoking, the rouge and lip-stick, the hip flask, and the petting party—these are all symptoms of a diseased social order."</p>
+                <p>"The flapper has arrived. She is young, she is beautiful, she is self-reliant, she is independent. She smokes, she drinks, she dances, she votes. She has bobbed her hair and raised her hemline and she is not going back."</p>`,
+                source: "— Composite of 1920s cultural commentary from various sources",
+                question: "The generational conflict described in these sources most directly reflected which of the following developments?",
+                options: [
+                    "The impact of World War I and new freedoms challenging Victorian-era social norms, particularly for women",
+                    "A universal embrace of traditional values across all age groups",
+                    "The decline of popular entertainment in American culture",
+                    "Growing consensus between religious leaders and young Americans about moral standards"
+                ],
+                correct: 0,
+                explanation: "The 1920s saw a dramatic clash between traditional Victorian moral standards and a new youth culture shaped by WWI disillusionment, women's suffrage, urbanization, and new technologies like the automobile. The 'flapper' symbolized the new, liberated woman who rejected older conventions. This generational and cultural conflict—between modern, urban values and traditional, often rural and religious values—was one of the defining tensions of the decade, visible in debates over Prohibition, the Scopes Trial, and changing gender roles."
+            },
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+        let answered = false;
+
+        function startQuiz() {
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('quiz-section').classList.remove('hidden');
+            showQuestion();
+        }
+
+        function showQuestion() {
+            const q = questions[currentQuestion];
+            const card = document.getElementById('question-card');
+
+            let stimulusHTML = '';
+
+            if (q.type === "dual") {
+                stimulusHTML = `
+                    <div class="stimulus-container">
+                        <span class="stimulus-label">Source A</span>
+                        <div class="stimulus source-a">
+                            ${q.stimulusA}
+                            <div class="stimulus-source">${q.sourceA}</div>
+                        </div>
+                    </div>
+                    <div class="stimulus-container">
+                        <span class="stimulus-label">Source B</span>
+                        <div class="stimulus source-b">
+                            ${q.stimulusB}
+                            <div class="stimulus-source">${q.sourceB}</div>
+                        </div>
+                    </div>
+                `;
+            } else if (q.stimulus) {
+                stimulusHTML = `
+                    <div class="stimulus-container">
+                        <div class="stimulus">
+                            ${q.stimulus}
+                            <div class="stimulus-source">${q.source}</div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            let optionsHTML = q.options.map((opt, index) => `
+                <div class="option" onclick="selectOption(${index})" id="option-${index}">
+                    <div class="option-letter">${String.fromCharCode(65 + index)}</div>
+                    <div class="option-text">${opt}</div>
+                </div>
+            `).join('');
+
+            card.innerHTML = `
+                ${stimulusHTML}
+                <div class="question-text">
+                    <span class="question-number">Question ${currentQuestion + 1}:</span> ${q.question}
+                </div>
+                <div class="options">
+                    ${optionsHTML}
+                </div>
+                <div class="explanation" id="explanation">
+                    <h4>Explanation</h4>
+                    <p>${q.explanation}</p>
+                </div>
+            `;
+
+            document.getElementById('progress-text').textContent = `Question ${currentQuestion + 1} of ${questions.length}`;
+            document.getElementById('progress-fill').style.width = `${((currentQuestion) / questions.length) * 100}%`;
+
+            answered = false;
+            document.getElementById('next-btn').disabled = true;
+            document.getElementById('next-btn').textContent = currentQuestion === questions.length - 1 ? 'See Results' : 'Next Question';
+        }
+
+        function selectOption(index) {
+            if (answered) return;
+            answered = true;
+
+            const q = questions[currentQuestion];
+            const options = document.querySelectorAll('.option');
+
+            options.forEach((opt, i) => {
+                opt.classList.add('disabled');
+                if (i === q.correct) {
+                    opt.classList.add('correct');
+                } else if (i === index && index !== q.correct) {
+                    opt.classList.add('incorrect');
+                }
+            });
+
+            if (index === q.correct) {
+                score++;
+            }
+
+            document.getElementById('explanation').classList.add('show');
+            document.getElementById('next-btn').disabled = false;
+        }
+
+        function nextQuestion() {
+            currentQuestion++;
+            if (currentQuestion >= questions.length) {
+                showResults();
+            } else {
+                showQuestion();
+            }
+        }
+
+        function showResults() {
+            document.getElementById('quiz-section').classList.add('hidden');
+            const results = document.getElementById('results-section');
+            results.classList.remove('hidden');
+
+            const percentage = Math.round((score / questions.length) * 100);
+            let scoreClass = '';
+            let message = '';
+            let apScore = '';
+
+            if (percentage >= 80) {
+                scoreClass = '';
+                message = 'Excellent work! You demonstrate strong mastery of Unit 7 content.';
+                apScore = 'Projected AP Score: 4-5';
+            } else if (percentage >= 60) {
+                scoreClass = 'medium';
+                message = 'Good effort! Review the topics you missed, especially primary source analysis.';
+                apScore = 'Projected AP Score: 3-4';
+            } else {
+                scoreClass = 'low';
+                message = 'Keep studying! Focus on the key themes: Imperialism, Progressive Era, WWI, and the 1920s.';
+                apScore = 'Projected AP Score: 1-2';
+            }
+
+            results.innerHTML = `
+                <h2>Quiz Complete!</h2>
+                <div class="score ${scoreClass}">${percentage}%</div>
+                <p style="font-size: 1.2rem; color: #64b5f6; margin-bottom: 10px;">${apScore}</p>
+                <p>${message}</p>
+                <div class="score-breakdown">
+                    <div class="score-item">
+                        <div class="number correct-num">${score}</div>
+                        <div class="label">Correct</div>
+                    </div>
+                    <div class="score-item">
+                        <div class="number incorrect-num">${questions.length - score}</div>
+                        <div class="label">Incorrect</div>
+                    </div>
+                    <div class="score-item">
+                        <div class="number">${questions.length}</div>
+                        <div class="label">Total</div>
+                    </div>
+                </div>
+                <button class="btn" onclick="restartQuiz()">Try Again</button>
+                <button class="btn" onclick="reviewAnswers()" style="background: linear-gradient(90deg, #ff9800, #f57c00);">Review All Answers</button>
+            `;
+        }
+
+        function restartQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            document.getElementById('results-section').classList.add('hidden');
+            document.getElementById('start-screen').classList.remove('hidden');
+        }
+
+        function reviewAnswers() {
+            document.getElementById('results-section').classList.add('hidden');
+            document.getElementById('quiz-section').classList.remove('hidden');
+
+            const card = document.getElementById('question-card');
+            let reviewHTML = '<h2 style="margin-bottom: 30px; color: #64b5f6;">Answer Review</h2>';
+
+            questions.forEach((q, qIndex) => {
+                let stimulusHTML = '';
+                if (q.type === "dual") {
+                    stimulusHTML = `
+                        <div style="font-size: 0.85rem; margin-bottom: 15px;">
+                            <strong style="color: #4caf50;">Source A:</strong> ${q.sourceA}<br>
+                            <strong style="color: #f44336;">Source B:</strong> ${q.sourceB}
+                        </div>
+                    `;
+                } else if (q.source) {
+                    stimulusHTML = `<div style="font-size: 0.85rem; margin-bottom: 10px; color: #aaa;">${q.source}</div>`;
+                }
+
+                reviewHTML += `
+                    <div style="margin-bottom: 30px; padding-bottom: 30px; border-bottom: 1px solid rgba(255,255,255,0.1);">
+                        ${stimulusHTML}
+                        <p style="margin-bottom: 15px;"><strong>Q${qIndex + 1}:</strong> ${q.question}</p>
+                        <p style="color: #4caf50; margin-bottom: 10px;"><strong>Correct Answer:</strong> ${String.fromCharCode(65 + q.correct)}) ${q.options[q.correct]}</p>
+                        <p style="color: #aaa; font-size: 0.95rem; line-height: 1.6;"><em>${q.explanation}</em></p>
+                    </div>
+                `;
+            });
+
+            reviewHTML += `<button class="btn" onclick="restartQuiz()">Start Over</button>`;
+
+            card.innerHTML = reviewHTML;
+            document.getElementById('progress-text').textContent = 'Answer Review';
+            document.getElementById('progress-fill').style.width = '100%';
+            document.getElementById('next-btn').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
